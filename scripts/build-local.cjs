@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+const viewport = read('lib/ViewportSnow.js').replace('export default class', 'class');
+const snow = read('lib/Snow.js').replace(/^import ViewportSnow[^\n]*\n/, '').replace('export default class', 'class');
+const bundle = `(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else if(typeof define==='function'&&define.amd)define([],factory);else root.Snow=factory();})(typeof self!=='undefined'?self:globalThis,function(){'use strict';\n${viewport}\n${snow}\nreturn Snow;\n});\n`;
+fs.mkdirSync(path.join(root,'dist'), {recursive:true});
+fs.writeFileSync(path.join(root,'dist/Snow.min.js'),bundle);
+fs.writeFileSync(path.join(root,'dist/snow.min.css'),read('lib/assets/style/styles.css'));
