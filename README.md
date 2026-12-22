@@ -2,7 +2,7 @@
 
 **Интерактивная зимняя атмосфера для веб-сайтов, SPA и desktop-приложений на веб-технологиях.**
 
-![Show demo, remote](https://leveofan97.github.io/Snowfall_Vibe/examples/Snow.gif)
+![Show demo](examples/Snow.gif)
 
 ![Version](https://img.shields.io/badge/engine-V8%20Performance-4488cc)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Canvas%202D-f7df1e)
